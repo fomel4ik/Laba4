@@ -1,0 +1,26 @@
+{
+  "profiles": {
+    "Laba4": {
+      "commandName": "Project"
+    },
+    "Invert test": {
+      "commandName": "Executable",
+      "executablePath": "D:\\Лабы\\Laba4\\bin\\Debug\\net8.0\\Laba4.exe",
+      "commandLineArgs": "input.bmp output.bmp invert"
+    },
+    "Grayscale test": {
+      "commandName": "Executable",
+      "executablePath": "D:\\Лабы\\Laba4\\bin\\Debug\\net8.0\\Laba4.exe",
+      "commandLineArgs": "input.bmp output.bmp grayscale"
+    },
+    "Sepia test": {
+      "commandName": "Executable",
+      "executablePath": "D:\\Лабы\\Laba4\\bin\\Debug\\net8.0\\Laba4.exe",
+      "commandLineArgs": "input.bmp output.bmp sepia"
+    },
+    "No args test": {
+      "commandName": "Executable",
+      "executablePath": "D:\\Лабы\\Laba4\\bin\\Debug\\net8.0\\Laba4.exe"
+    }
+  }
+}
