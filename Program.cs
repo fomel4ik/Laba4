@@ -13,13 +13,33 @@ namespace Laba4
                 { "invert", ImageFilters.Invert },
                 { "grayscale", ImageFilters.Grayscale },
                 { "sepia", ImageFilters.Sepia },
-                { "adjustBrightness", ImageFilters.ApplyAdjustBrightness }
+                { "blur", ImageFilters.BoxBlur },
+                { "contrast", ImageFilters.MakeContrast }
             };
 
             string inputPath;
             string outputPath;
             string filterName;
+            int value = 0;
+            sbyte deltaR = 0;
+            sbyte deltaG = 0;
+            sbyte deltaB = 0;
             Image inputImage;
+
+            // создаём делегат, ЗАШИВАЯ значение яркости
+            Filter ApplyBrightness = (Image img) =>
+            {
+                ImageFilters.AdjustBrightness(img, value);
+            };
+
+            filters["brightness"] = ApplyBrightness;
+
+            Filter ApplyAdjustChannels = (Image img) =>
+            {
+                ImageFilters.AdjustChannels(img, deltaR, deltaG, deltaB);
+            };
+
+            filters["channels"] = ApplyAdjustChannels;
 
             if (args.Length == 0) //интерактивный режим, если нет аргументов командной строки
             {
@@ -29,6 +49,7 @@ namespace Laba4
                 {
                     inputPath = "input.bmp"; // значение по умолчанию
                 }
+
                 Console.Write("Введите путь к изменённому изображению (default=output.bmp): ");
                 outputPath = Console.ReadLine();
                 if (string.IsNullOrWhiteSpace(outputPath))
@@ -51,6 +72,22 @@ namespace Laba4
 
                 if (filters.ContainsKey(filterName))
                 {
+                    if (filterName == "brightness") //получаем значение яркости в интерактивном режиме
+                    {
+                        Console.Write("Введите значение яркости (-255 до 255): ");
+                        value = int.Parse(Console.ReadLine());
+                    }
+                    
+                    if (filterName == "channels") //получаем значения каналов в интерактивном режиме
+                    {
+                        Console.Write("Введите изменение для канала R (-128 до 127): ");
+                        deltaR = sbyte.Parse(Console.ReadLine());
+                        Console.Write("Введите изменение для канала G (-128 до 127): ");
+                        deltaG = sbyte.Parse(Console.ReadLine());
+                        Console.Write("Введите изменение для канала B (-128 до 127): ");
+                        deltaB = sbyte.Parse(Console.ReadLine());
+                    }
+
                     ImageFilters.ApplyFilter(inputImage, filters[filterName]);
                     Console.WriteLine("Применяем фильтр...");
                     inputImage.Save(outputPath);
@@ -70,9 +107,21 @@ namespace Laba4
                 return;
             }
             //запуск по аргументам командной строки
+            //аргументы
             inputPath = args[0];
             outputPath = args[1];
             filterName = args[2];
+            if (args.Length == 4 && filterName.ToLower() == "brightness")
+            {
+                value = int.Parse(args[3]);
+            }
+            if (args.Length == 6 && filterName.ToLower() == "channels")
+            {
+                deltaR = sbyte.Parse(args[3]);
+                deltaG = sbyte.Parse(args[4]);
+                deltaB = sbyte.Parse(args[5]);
+            }
+
             inputImage = new Image(inputPath);
             if (filters.ContainsKey(filterName))
             {

@@ -192,6 +192,18 @@ namespace Laba4
             // Вместо создания временной копии пикселя, мы можем работать с оригиналом напрямую.
             return ref _pixels[x, y];
         }
-    }
 
+        public Image(Image other)
+        {
+            // Копирующий конструктор для создания глубокой копии изображения.
+            _pixels = new Pixel[other.Width, other.Height];
+            for (int y = 0; y < other.Height; y++)
+            {
+                for (int x = 0; x < other.Width; x++)
+                {
+                    _pixels[x, y] = other._pixels[x, y];
+                }
+            }
+        }
+    }
 }
